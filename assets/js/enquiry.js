@@ -1,5 +1,7 @@
 /* Viajes a India · GeTS Holidays (ES) — enquiry form, used on index.html (#presupuesto) and enquire.html.
-   Fields = packages.getsholidays.com/spanish-enquire-form-v4. No dependencies.
+   Field names of the former v4 Unbounce form; it posts to lead.asp on the same server (reCAPTCHA v3 check,
+   Sembark, getscrm.in, sales e-mail). Google's reCAPTCHA script loads only once someone starts the form,
+   and only on getsholidays.com. No other dependencies.
 
    Phone prefix: guessed from the visitor's time zone / browser language, then detected from the number itself
    when it is typed or pasted with an international prefix (+52…, 0052…, or a long number that starts with one).
@@ -426,9 +428,51 @@
   };
   var thanks = function (qs) { location.href = form.dataset.thanks + (qs || ''); };
 
+  /* reCAPTCHA v3: Google's script loads on the first touch of the form (not with the page, which stays fast);
+     a fresh token is made on "send", since a token is only valid for 2 minutes. If Google can't be reached,
+     the lead is still sent, without a token: lead.asp then flags it for sales to check instead of losing it. */
+  var RC_KEY = form.dataset.recaptcha || '';
+  var rcLoad = null;
+  var loadRecaptcha = function () {
+    if (!rcLoad) rcLoad = new Promise(function (ok, fail) {
+      var sc = document.createElement('script');
+      sc.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(RC_KEY) + '&hl=es';
+      sc.async = true;
+      sc.onload = function () { window.grecaptcha.ready(ok); };
+      sc.onerror = fail;
+      document.head.appendChild(sc);
+    });
+    return rcLoad;
+  };
+  var rcToken = function () {
+    if (!RC_KEY) return Promise.resolve('');
+    var work = loadRecaptcha().then(function () {
+      return window.grecaptcha.execute(RC_KEY, { action: 'enquiry' });
+    });
+    var wait = new Promise(function (ok) { setTimeout(function () { ok(''); }, 8000); });
+    return Promise.race([work, wait]).then(function (t) { return t || ''; }, function () { return ''; });
+  };
+  if (RC_KEY && live()) {
+    var warm = function () {
+      form.removeEventListener('focusin', warm);
+      form.removeEventListener('pointerdown', warm);
+      loadRecaptcha().catch(function () { /* retried on send */ rcLoad = null; });
+    };
+    form.addEventListener('focusin', warm);
+    form.addEventListener('pointerdown', warm);
+  }
+
+  var failed = function (html) {
+    status.className = 'form-status is-error';
+    status.innerHTML = html || ('No hemos podido enviar su solicitud. Compruebe su conexión e inténtelo de nuevo, ' +
+      'llámenos gratis al <a href="tel:900948777">900 948 777</a> o escríbanos por ' +
+      '<a href="https://wa.me/919958965448" target="_blank" rel="noopener">WhatsApp</a>.');
+  };
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (stepped && at < steps.length - 1) { next(); return; }   // Enter in an early step = Continuar
+    if (btn.disabled) return;                                    // already sending
     status.textContent = ''; status.className = 'form-status';
     var bad = null;
     fields.forEach(function (f) { if (!check(f) && !bad) bad = f; });
@@ -439,11 +483,18 @@
       return;
     }
     var fd = new FormData(form);
-    if (tour) {                                 // the v4 form has no tour field: the tour goes into the message
+    if (tour) {                                 // also in the message, so it shows wherever the message is read
       var note = 'Viaje de interés: ' + tour.name + ' (' + tour.days + ' días)';
       var msg = String(fd.get('por_favor_dganos_sus_necesidades') || '').trim();
       fd.set('por_favor_dganos_sus_necesidades', msg ? msg + '\n\n' + note : note);
+      fd.set('tour', tour.name);
+      fd.set('tour_code', tour.code);
     }
+    fd.set('hotel_title', hotelTitle());
+    fd.set('country_name', country.selectedIndex > 0 ? country.options[country.selectedIndex].text : '');
+    fd.set('form_id', formId);
+    fd.set('page_url', location.origin + location.pathname + location.search);
+    fd.set('referrer', document.referrer || '');
     store.set('gets_lead', JSON.stringify({
       name: el('nome').value.trim(), email: el('email').value.trim(), phone: full.value,
       country: country.options[country.selectedIndex].text, date: date.value,
@@ -453,7 +504,7 @@
     store.del('gets_converted');
     var info = { form_id: formId, tour: tour ? tour.code : '', country: country.value, phone_prefix: '+' + DIAL[cur], phone_prefix_source: how };
 
-    if (!live()) {                              // local preview: never send a real lead
+    if (!live()) {                              // local preview / review copy: never send a real lead
       track('lead_form_submit', Object.assign({ preview: true }, info));
       thanks('?vista-previa=1');
       return;
@@ -461,17 +512,45 @@
     btn.disabled = true;
     var label = btn.innerHTML;
     btn.textContent = 'Enviando…';
-    fetch(form.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: new URLSearchParams(fd) })
-      .then(function () {
+    var again = function () { btn.disabled = false; btn.innerHTML = label; };
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+
+    rcToken().then(function (token) {
+      fd.set('recaptcha_token', token);
+      return fetch(form.action, {
+        method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' },
+        body: new URLSearchParams(fd), signal: ctl ? ctl.signal : undefined
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'http ' + r.status }; });
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (res && res.ok) {
         track('lead_form_submit', info);
         store.set('gets_converted', '1');
-        setTimeout(thanks, 1500);               // give GA4 / Ads time to send the conversion before leaving
-      }, function () {
-        btn.disabled = false;
-        btn.innerHTML = label;
-        status.className = 'form-status is-error';
-        status.innerHTML = 'No hemos podido enviar su solicitud. Compruebe su conexión e inténtelo de nuevo, ' +
-          'o escríbanos por <a href="https://wa.me/919958965448" target="_blank" rel="noopener">WhatsApp</a>.';
-      });
+        setTimeout(thanks, 800);                // give GA4 / Ads time to send the conversion before leaving
+        return;
+      }
+      again();
+      track('lead_form_error', { form_id: formId, field: 'server', error: (res && res.error) || 'unknown' });
+      var wrong = res && res.error === 'invalid' && res.fields && res.fields.length && form.elements[res.fields[0]];
+      if (wrong && wrong.type !== 'hidden') {   // the server disagreed with the browser's checks
+        if (stepped) show(stepOf(wrong), false);
+        wrong.focus();
+        failed('Revise este dato e inténtelo de nuevo.');
+      } else if (res && res.error === 'invalid' && res.fields && res.fields.indexOf('phone') > -1) {
+        if (stepped) show(stepOf(phone), false);
+        phone.focus();
+        failed('Revise el número de teléfono e inténtelo de nuevo.');
+      } else {
+        failed();
+      }
+    }).catch(function () {
+      clearTimeout(timer);
+      again();
+      track('lead_form_error', { form_id: formId, field: 'network' });
+      failed();
+    });
   });
 })();

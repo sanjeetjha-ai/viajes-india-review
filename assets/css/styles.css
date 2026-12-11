@@ -678,6 +678,10 @@ fieldset { border: 0; min-width: 0; }
 .form-status:empty { display: none; }
 .form-status.is-error { padding: 12px 14px; border-radius: var(--r-sm); background: #FCE8E6; color: #8C1D18; }
 .form-status a { color: inherit; font-weight: 800; }
+/* reCAPTCHA v3: Google allows hiding its floating badge when this notice is shown next to the form */
+.form-legal { margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: var(--f-soft); text-align: center; }
+.form-legal a { color: inherit; text-decoration: underline; }
+.grecaptcha-badge { visibility: hidden !important; }
 
 /* ---------- step-by-step flow: trip → hotel → contact details ---------- */
 .progress { display: none; margin-bottom: 14px; }

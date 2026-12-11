@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#FFFAF3">
   <link rel="icon" type="image/png" href="assets/img/site/favicon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=105">
+  <link rel="stylesheet" href="assets/css/styles.css?v=106">
   <script>document.documentElement.classList.add('js');</script>
   <script>
     /* Tracking: loads only on the live domain, so local previews never count as visits.
@@ -85,11 +85,13 @@
     <div class="wrap ask__in">
       <div class="ask__main">
         <a class="ask__back" href="index.html#viajes"><svg class="ic"><use href="#i-back"/></svg> Volver a los viajes</a>
-        <!-- Enquiry form: same field names, values and rules as packages.getsholidays.com/spanish-enquire-form-v4.
+        <!-- Enquiry form: field names and values of the former v4 Unbounce form; it now posts to lead.asp (same folder),
+             which checks reCAPTCHA v3 and sends the lead to Sembark, getscrm.in and the sales inbox.
              Shown as 2 steps (contact details → trip, hotel and message) when JavaScript runs; without it both
              steps show at once and the form posts normally. Behaviour lives in assets/js/enquiry.js. -->
-        <form class="form-card" id="enquiry" method="post" action="https://packages.getsholidays.com/fsg?pageId=4311b17c-e492-42d6-b3d8-fb9a8f1f48ef&amp;variant=a"
+        <form class="form-card" id="enquiry" method="post" action="lead.asp"
               data-form="enquire-page" data-thanks="thank-you.html"
+              data-recaptcha=""
               data-nanp='{"CA":["204","226","236","249","250","257","263","289","306","343","354","365","367","368","382","387","403","416","418","428","431","437","438","450","460","468","474","506","514","519","548","579","581","584","587","604","613","639","647","672","683","705","709","742","753","778","780","782","807","819","825","867","873","879","902","905","942"],"AG":["268"],"BS":["242"],"BB":["246"],"BM":["441"],"DM":["767"],"DO":["809","829","849"],"GD":["473"],"JM":["876","658"],"TT":["868"]}'>
           <div class="form-card__head">
             <h1>Contacte con nuestros expertos en viajes</h1>
@@ -591,8 +593,6 @@
             </div>
           </fieldset>
 
-          <input type="hidden" name="pageId" value="4311b17c-e492-42d6-b3d8-fb9a8f1f48ef">
-          <input type="hidden" name="pageVariant" value="a">
           <input type="hidden" name="gclid" value="">
           <input type="hidden" name="utm_source" value="">
           <input type="hidden" name="utm_medium" value="">
@@ -604,6 +604,7 @@
             <button type="submit" class="btn btn--primary btn--lg step-nav__send">Obtener mi presupuesto gratis <svg class="ic"><use href="#i-send"/></svg></button>
           </div>
           <p class="form-status" role="status" aria-live="polite" data-status></p>
+          <p class="form-legal">Protegido por reCAPTCHA de Google: se aplican su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad</a> y sus <a href="https://policies.google.com/terms?hl=es" target="_blank" rel="noopener">condiciones del servicio</a>.</p>
         </form>
       </div>
 
@@ -662,6 +663,6 @@
   </footer>
 
   <script type="application/json" id="tours-mini">{"el-triangulo-dorado-y-varanasi-mstico":{"name":"Triángulo Dorado y Varanasi Místico","days":10,"price":"US$ 713","img":"assets/img/tours/el-triangulo-dorado-y-varanasi-mstico-card-480.webp"},"triangulo-dorado":{"name":"Triángulo Dorado","days":6,"price":"US$ 333","img":"assets/img/tours/triangulo-dorado-card-480.webp"},"tringulo-dorado-khajuraho-y-varanasi":{"name":"Triángulo Dorado con Khajuraho y Varanasi","days":10,"price":"US$ 783","img":"assets/img/tours/tringulo-dorado-khajuraho-y-varanasi-card-480.webp"},"destellos-de-la-india":{"name":"Destellos de la India","days":14,"price":"US$ 1.391","img":"assets/img/tours/destellos-de-la-india-card-480.webp"},"encantos-del-rajasthan":{"name":"Encantos del Rajastán","days":15,"price":"US$ 1.483","img":"assets/img/tours/encantos-del-rajasthan-card-480.webp"},"india-real-con-varanasi-segrado":{"name":"India Real con Varanasi Sagrado","days":20,"price":"US$ 1.587","img":"assets/img/tours/india-real-con-varanasi-segrado-card-480.webp"},"taj-mahal-y-tigres":{"name":"Taj Mahal y Tigres","days":8,"price":"US$ 659","img":"assets/img/tours/taj-mahal-y-tigres-card-480.webp"},"tringulo-dorado-y-extensin-a-amritsar":{"name":"Triángulo Dorado y extensión a Amritsar","days":10,"price":"US$ 772","img":"assets/img/tours/tringulo-dorado-y-extensin-a-amritsar-card-480.webp"},"india-y-nepal-y-butn":{"name":"India, Nepal y Bután","days":17,"price":"US$ 4.065","img":"assets/img/tours/india-y-nepal-y-butn-card-480.webp"},"norte-de-la-india-con-nepal":{"name":"Norte de la India con Nepal","days":14,"price":"US$ 1.496","img":"assets/img/tours/norte-de-la-india-con-nepal-card-480.webp"},"extica-india-del-sur":{"name":"Exótica India del Sur","days":19,"price":"US$ 1.435","img":"assets/img/tours/extica-india-del-sur-card-480.webp"},"tringulo-dorado-con-holi":{"name":"Triángulo Dorado con Holi","days":8,"price":"US$ 565","img":"assets/img/tours/tringulo-dorado-con-holi-card-480.webp"}}</script>
-  <script src="assets/js/enquiry.js?v=105" defer></script>
+  <script src="assets/js/enquiry.js?v=106" defer></script>
 </body>
 </html>

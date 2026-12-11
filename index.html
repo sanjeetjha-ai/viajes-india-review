@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="assets/img/site/favicon.png">
   <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero/viajeros-rickshaw-960.webp" imagesrcset="assets/img/hero/viajeros-rickshaw-640.webp 640w, assets/img/hero/viajeros-rickshaw-800.webp 800w, assets/img/hero/viajeros-rickshaw-960.webp 960w, assets/img/hero/viajeros-rickshaw-1200.webp 1200w, assets/img/hero/viajeros-rickshaw-1600.webp 1600w" imagesizes="(max-width: 899.98px) 64vw, 100vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=105">
+  <link rel="stylesheet" href="assets/css/styles.css?v=106">
   <script>document.documentElement.classList.add('js');</script>
   <script>
     /* Tracking: loads only on the live domain, so local previews never count as visits.
@@ -683,11 +683,13 @@
           <h2 id="presupuesto-title" class="section__title">Cuéntenos cómo <em>imagina su viaje</em></h2>
         </div>
 
-        <!-- Enquiry form: same field names, values and rules as packages.getsholidays.com/spanish-enquire-form-v4.
+        <!-- Enquiry form: field names and values of the former v4 Unbounce form; it now posts to lead.asp (same folder),
+             which checks reCAPTCHA v3 and sends the lead to Sembark, getscrm.in and the sales inbox.
              Shown as 2 steps (contact details → trip, hotel and message) when JavaScript runs; without it both
              steps show at once and the form posts normally. Behaviour lives in assets/js/enquiry.js. -->
-        <form class="form-card" id="enquiry" method="post" action="https://packages.getsholidays.com/fsg?pageId=4311b17c-e492-42d6-b3d8-fb9a8f1f48ef&amp;variant=a"
+        <form class="form-card" id="enquiry" method="post" action="lead.asp"
               data-form="home" data-thanks="thank-you.html"
+              data-recaptcha=""
               data-nanp='{"CA":["204","226","236","249","250","257","263","289","306","343","354","365","367","368","382","387","403","416","418","428","431","437","438","450","460","468","474","506","514","519","548","579","581","584","587","604","613","639","647","672","683","705","709","742","753","778","780","782","807","819","825","867","873","879","902","905","942"],"AG":["268"],"BS":["242"],"BB":["246"],"BM":["441"],"DM":["767"],"DO":["809","829","849"],"GD":["473"],"JM":["876","658"],"TT":["868"]}'>
           <div class="form-card__head">
             <h3>Solicite su presupuesto</h3>
@@ -1181,8 +1183,6 @@
             </div>
           </fieldset>
 
-          <input type="hidden" name="pageId" value="4311b17c-e492-42d6-b3d8-fb9a8f1f48ef">
-          <input type="hidden" name="pageVariant" value="a">
           <input type="hidden" name="gclid" value="">
           <input type="hidden" name="utm_source" value="">
           <input type="hidden" name="utm_medium" value="">
@@ -1194,6 +1194,7 @@
             <button type="submit" class="btn btn--primary btn--lg step-nav__send">Obtener mi presupuesto gratis <svg class="ic"><use href="#i-send"/></svg></button>
           </div>
           <p class="form-status" role="status" aria-live="polite" data-status></p>
+          <p class="form-legal">Protegido por reCAPTCHA de Google: se aplican su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad</a> y sus <a href="https://policies.google.com/terms?hl=es" target="_blank" rel="noopener">condiciones del servicio</a>.</p>
         </form>
 
         <div class="enquire__more">
@@ -1290,7 +1291,7 @@
     </div>
   </dialog>
 
-  <script src="assets/js/main.js?v=105" defer></script>
-  <script src="assets/js/enquiry.js?v=105" defer></script>
+  <script src="assets/js/main.js?v=106" defer></script>
+  <script src="assets/js/enquiry.js?v=106" defer></script>
 </body>
 </html>
