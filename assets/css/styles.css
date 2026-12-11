@@ -1114,8 +1114,8 @@ html.is-locked { overflow: hidden; }
     color: #fff; text-decoration: none; transform: scale(0); transition: transform .3s var(--ease), background-color .2s;
   }
   .fabs.is-visible .fab { transform: scale(1); }
-  .fabs.is-visible .fab--call { transition-delay: .05s, 0s; }
-  .fabs.is-visible .fab--mail { transition-delay: .1s, 0s; }
+  .fabs.is-visible .fab--mail { transition-delay: .05s, 0s; }   /* pop in from the bottom up: call, email, WhatsApp */
+  .fabs.is-visible .fab--wa { transition-delay: .1s, 0s; }
   .fab .ic { width: 26px; height: 26px; }
   .fab--wa { background: var(--leaf); box-shadow: 0 12px 30px -10px rgba(15, 122, 65, .7); }
   .fab--wa .ic { width: 28px; height: 28px; }
