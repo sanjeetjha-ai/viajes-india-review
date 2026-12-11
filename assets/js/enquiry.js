@@ -379,10 +379,10 @@
     var top = bar.getBoundingClientRect().top;
     if (top < off || top > innerHeight * 0.45) window.scrollTo({ top: scrollY + top - off, behavior: reduce ? 'auto' : 'smooth' });
   };
-  // what the visitor picked ("3 estrellas"), which can differ from the v4 value sent ("Hoteles económicos")
+  // what the visitor picked, e.g. "3 estrellas" (also the value sent)
   var hotelTitle = function () {
     var o = hotel.options[hotel.selectedIndex];
-    return o && o.value ? o.dataset.title || o.text : '';
+    return o && o.value ? o.text : '';
   };
   var show = function (i, focus) {
     at = i;
@@ -483,14 +483,11 @@
       return;
     }
     var fd = new FormData(form);
-    if (tour) {                                 // also in the message, so it shows wherever the message is read
-      var note = 'Viaje de interés: ' + tour.name + ' (' + tour.days + ' días)';
-      var msg = String(fd.get('por_favor_dganos_sus_necesidades') || '').trim();
-      fd.set('por_favor_dganos_sus_necesidades', msg ? msg + '\n\n' + note : note);
+    if (tour) {                                 // the tour goes in its own fields; the message is sent as typed
       fd.set('tour', tour.name);
       fd.set('tour_code', tour.code);
+      fd.set('tour_days', String(tour.days));
     }
-    fd.set('hotel_title', hotelTitle());
     fd.set('country_name', country.selectedIndex > 0 ? country.options[country.selectedIndex].text : '');
     fd.set('form_id', formId);
     fd.set('page_url', location.origin + location.pathname + location.search);
