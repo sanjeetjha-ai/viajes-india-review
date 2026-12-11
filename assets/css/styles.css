@@ -604,7 +604,7 @@ fieldset { border: 0; min-width: 0; }
 
 /* ---------- enquiry form (home + enquire.html): neutral, one accent ---------- */
 .form-card {
-  --f-line: #DAD6D0; --f-line-h: #BDB8B1; --f-text: #2A2530; --f-label: #4A4452; --f-soft: #8C8692;
+  --f-line: #DAD6D0; --f-line-h: #BDB8B1; --f-text: #2A2530; --f-label: #4A4452; --f-soft: #76707C;
   background: #fff; color: var(--f-text); border-radius: var(--r-lg); padding: 20px 16px 18px;
   border: 1px solid #E4E0DA; box-shadow: 0 1px 2px rgba(30, 26, 36, .04), 0 12px 32px -20px rgba(30, 26, 36, .22);
 }

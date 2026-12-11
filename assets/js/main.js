@@ -334,6 +334,9 @@
       s.async = true;
       s.setAttribute('data-footer-breakpoint', '899');
       s.setAttribute('data-footer-gap', String(Math.ceil((dock && dock.offsetHeight) || 64)));
+      // below 900 px the widget's greeting bubble is a band about 400 px wide that takes every tap in it, and on a
+      // phone it lay over the hero's "Solicitar presupuesto" button; the round chat button itself stays
+      if (window.matchMedia && window.matchMedia('(max-width: 899.98px)').matches) s.setAttribute('data-teaser', 'off');
       document.body.appendChild(s);
     }
     window.addEventListener('gets-chat-state', function (e) {
